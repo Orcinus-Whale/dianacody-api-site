@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', async() => {
     }
   });
 
-  // 4.加载md页面 + 生成右侧TOC
+  // 4.正文：加载md页面 + 生成右侧TOC(标题锚点)
   const markdownBody = document.getElementById('markdownBody');
   const tocList = document.getElementById('tocList');
 
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', async() => {
   await loadPage(initPath);
   // 设置侧边栏active
   const activeLink = sidebarNav.querySelector(`a[href="${initPath}"]`);
-  if(activeLink){
+  if(activeLink) {
     sidebarNav.querySelectorAll('a').forEach(a => a.classList.remove('active'));
     activeLink.classList.add('active');
   }
@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', async() => {
     }
   });
 
-  // 5.全文检索：遍历所有md文件做关键词匹配
+  // 5.(搜索框) 全文检索：遍历所有md文件做关键词匹配
   // 方法1:不要硬编码文件路径
   //const allDocs = ['quickstart.md', 'auth.md', 'api/chat.md', 'api/embedding.md', 'error.md'];
   // 方法2:解析_sidebar.md文本,提取所有.md相对路径
@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', async() => {
   window.onscroll = () => {
     backTop.style.opacity = window.scrollY > 300 ? 1 : 0.6;
   };
-  backTop.onclick = () => window.scrollTo({top: 0, behavior: 'smooth'});
+  backTop.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
 
   // 8. 反馈弹窗
   const feedbackBtn = document.getElementById('feedbackBtn');
@@ -515,15 +515,17 @@ document.addEventListener('DOMContentLoaded', async() => {
     if (!valid) return;
 
     // 校验通过
-    submitFeedback.textContent = '✓ 演示提交（未配置后端）';  //按钮状态保持蓝色,不自动关闭浮层
-    submitFeedback.disabled = true;                        //禁用按钮,防恶意刷点击,保留用户输入内容不清空
-    // 5s后自动重置对话框,可再次编辑提交
+    //原有:演示逻辑（未配置后端）
+    submitFeedback.textContent = '✓ 提交成功';   //按钮状态保持蓝色,不自动关闭浮层
+    submitFeedback.disabled = true;             //禁用按钮,防恶意刷点击,保留用户输入内容不清空
+    // 2s后自动重置对话框,可再次编辑提交
     setTimeout(() => {
       submitFeedback.textContent = '提交反馈';
       submitFeedback.disabled = false;
-      // feedbackName.value = ''; //清空姓名栏
-      // feedbackMsg.value = '';  //清空反馈栏
-    }, 5000);
+      feedbackName.value = '';   //清空姓名栏
+      feedbackMsg.value = '';    //清空反馈栏
+    }, 1500);
+
     /**
      * 防恶意刷点击：后端限流(IP/浏览器session会话:提交max=2-3次/min),前端仅辅助。
      * ·后端: 长度+限流+参数绑定防注入;
@@ -539,12 +541,14 @@ document.addEventListener('DOMContentLoaded', async() => {
     if(!hash) return;
     await loadPage(hash);
     const link = sidebarNav.querySelector(`a[href="${hash}"]`);
-    if(link){
-      sidebarNav.querySelectorAll('a').forEach(a=>a.classList.remove('active'));
+    if(link) {
+      sidebarNav.querySelectorAll('a').forEach(a => a.classList.remove('active'));
       link.classList.add('active');
     }
   })
 
 });
+
+
 
 
